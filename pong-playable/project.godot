@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pong playable"
-run/main_scene="uid://da8nnse7hu2wu"
+run/main_scene="uid://ymmp8en02nwl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

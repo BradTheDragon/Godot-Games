@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://7s6w12qxodws"]
+
+[ext_resource type="Script" uid="uid://6scooiufdcd7" path="res://sim_enemy.gd" id="1_0oukn"]
+[ext_resource type="Texture2D" uid="uid://s0chuffsx42o" path="res://player.png" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://dkp1ayxgl63in" path="res://boarder.png" id="3_feb5d"]
+[ext_resource type="Texture2D" uid="uid://caunr14dlyq1c" path="res://ball.png" id="4_fc0e3"]
+[ext_resource type="PhysicsMaterial" uid="uid://b8p0h0aoqi33e" path="res://bounce.tres" id="4_ryrav"]
+[ext_resource type="Script" uid="uid://c620rj42ul2gb" path="res://sim_ball.gd" id="5_bb14l"]
+[ext_resource type="Script" uid="uid://bew83dlbnx85i" path="res://sim_restart.gd" id="7_bb14l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
+size = Vector2(36, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqw51"]
+size = Vector2(36, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amwwe"]
+size = Vector2(1152, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bqw51"]
+radius = 24.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0oukn"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bb14l"]
+normal = Vector2(-1, 0)
+
+[node name="Game" type="Node2D" unique_id=1632840965]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=632217902]
+
+[node name="Player" type="AnimatableBody2D" parent="." unique_id=1437422289 groups=["paddles"]]
+position = Vector2(-501, 0)
+script = ExtResource("1_0oukn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=856870492]
+scale = Vector2(3, 3)
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1023399553]
+shape = SubResource("RectangleShape2D_e2o6t")
+
+[node name="Enemy" type="AnimatableBody2D" parent="." unique_id=2044383528 groups=["paddles"]]
+position = Vector2(501, 0)
+script = ExtResource("1_0oukn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=201439440]
+scale = Vector2(3, 3)
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=2061728569]
+shape = SubResource("RectangleShape2D_bqw51")
+
+[node name="boarder" type="StaticBody2D" parent="." unique_id=1972827328]
+position = Vector2(0, 312)
+physics_material_override = ExtResource("4_ryrav")
+
+[node name="Boarder" type="Sprite2D" parent="boarder" unique_id=1929226205]
+texture_repeat = 2
+scale = Vector2(36, 3)
+texture = ExtResource("3_feb5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boarder" unique_id=1700353010]
+shape = SubResource("RectangleShape2D_amwwe")
+
+[node name="boarder2" type="StaticBody2D" parent="." unique_id=1275878173]
+position = Vector2(0, -312)
+physics_material_override = ExtResource("4_ryrav")
+
+[node name="Boarder" type="Sprite2D" parent="boarder2" unique_id=663248296]
+texture_repeat = 2
+scale = Vector2(36, 3)
+texture = ExtResource("3_feb5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boarder2" unique_id=401493997]
+shape = SubResource("RectangleShape2D_amwwe")
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=681472774]
+collision_priority = 5.0
+physics_material_override = ExtResource("4_ryrav")
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_velocity = Vector2(6000, 50)
+linear_damp_mode = 1
+script = ExtResource("5_bb14l")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=268768554]
+scale = Vector2(3, 3)
+texture = ExtResource("4_fc0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1967302223]
+shape = SubResource("CircleShape2D_bqw51")
+
+[node name="LeftBoarder" type="Area2D" parent="." unique_id=942280993]
+position = Vector2(-576, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoarder" unique_id=241223138]
+shape = SubResource("WorldBoundaryShape2D_0oukn")
+
+[node name="RightBoarder" type="Area2D" parent="." unique_id=1986116555]
+position = Vector2(576, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoarder" unique_id=1429873723]
+shape = SubResource("WorldBoundaryShape2D_bb14l")
+
+[node name="RestartButton" type="Button" parent="." unique_id=1537742846]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.5
+offset_top = -15.5
+offset_right = 32.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "MENU"
+script = ExtResource("7_bb14l")
+
+[node name="Label" type="Label" parent="." unique_id=1039419709]
+visible = false
+custom_minimum_size = Vector2(0, 150)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Starting Speed: 6000 px/s
+Final Speed: "
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
+[connection signal="body_entered" from="LeftBoarder" to="RestartButton" method="_on_left_boarder_body_entered"]
+[connection signal="body_entered" from="RightBoarder" to="RestartButton" method="_on_right_boarder_body_entered"]
+[connection signal="pressed" from="RestartButton" to="RestartButton" method="_on_pressed"]

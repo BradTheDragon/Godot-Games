@@ -112,7 +112,7 @@ theme_override_font_sizes/font_size = 125
 text = "5"
 
 [node name="Timer" type="Timer" parent="StartTimer" unique_id=823607103]
-wait_time = 3.0
+wait_time = 2.25
 one_shot = true
 autostart = true
 
@@ -130,7 +130,7 @@ offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 50
-text = "Restart"
+text = "MENU"
 script = ExtResource("10_hve3p")
 
 [node name="LeftBoarder" type="Area2D" parent="." unique_id=1756049338]

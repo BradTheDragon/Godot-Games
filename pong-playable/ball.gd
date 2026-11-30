@@ -6,7 +6,7 @@ var max_bounce_angle := 60.0
 @onready var timer: Timer = $"../StartTimer/Timer"
 
 func _process(delta: float) -> void:
-	start_label.text = str(ceili(timer.time_left))
+	start_label.text = str(ceili(timer.time_left / 0.75))
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("paddles"):
@@ -23,4 +23,4 @@ func _on_body_entered(body: Node) -> void:
 	
 func _on_timer_timeout() -> void:
 	start_label.visible = false
-	linear_velocity = Vector2(SPEED, 50)
+	linear_velocity = Vector2(SPEED, randi_range(-75, 75))
