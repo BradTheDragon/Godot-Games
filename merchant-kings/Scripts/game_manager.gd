@@ -78,7 +78,7 @@ func start_game():
 	sector = 0
 	sector_mortgages = [0, 700, 1200, 1700, 2200]
 	current_mortgage = 0
-	credits = 10000
+	credits = 350
 	cargo = 0
 	play_state = PlayState.DOCKED
 	upgrades = []
@@ -135,6 +135,7 @@ func start_sector():
 	for star in stars:
 		star.star_pressed.connect(star_pressed)
 		star.init_market(50, 0.90, 0, 0.50, 2 + stats["market_volatility"], 20 + stats["market_min"], 100 + stats["market_max"], 3)
+	shop_ui.visible = false
 	sector_label.text = "SECTOR " + str(sector)
 	await fade_ui(sector_label, 4, 1)
 	SHIP.start_movement(star1.position, star1)
@@ -230,7 +231,6 @@ func start_new_sector():
 	reset_map()
 	stars = []
 	await get_tree().process_frame
-	shop_ui.visible = false
 	play_state = PlayState.DOCKED
 	start_sector()
 

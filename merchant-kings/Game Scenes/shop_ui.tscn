@@ -1,12 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://lx0dxlqs702b"]
+[gd_scene format=3 uid="uid://lx0dxlqs702b"]
 
-[ext_resource type="Script" path="res://Scripts/shop_menu.gd" id="1_fy16q"]
+[ext_resource type="Script" uid="uid://bt727s1qdbvuf" path="res://Scripts/shop_menu.gd" id="1_fy16q"]
 [ext_resource type="PackedScene" uid="uid://b4qjud2qdrpgq" path="res://Game Scenes/upgrade_ui.tscn" id="1_lonf7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvp32"]
-bg_color = Color(0.133333, 0.133333, 0.133333, 0.941176)
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
-[node name="ShopUI" type="Control"]
+[node name="ShopUI" type="Control" unique_id=591992941]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fy16q")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=222120222]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cvp32")
 
-[node name="GoRight" type="Button" parent="."]
+[node name="GoRight" type="Button" parent="." unique_id=988069058]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.004
@@ -36,7 +36,7 @@ offset_bottom = 628.44
 theme_override_font_sizes/font_size = 90
 text = ">"
 
-[node name="GoLeft" type="Button" parent="."]
+[node name="GoLeft" type="Button" parent="." unique_id=354844084]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.004
@@ -48,7 +48,7 @@ offset_bottom = 628.44
 theme_override_font_sizes/font_size = 90
 text = "<"
 
-[node name="Upgrades" type="Label" parent="."]
+[node name="Upgrades" type="Label" parent="." unique_id=1937233059]
 layout_mode = 0
 offset_left = 264.0
 offset_top = 64.0
@@ -58,31 +58,35 @@ theme_override_font_sizes/font_size = 60
 text = "UPGRADES"
 horizontal_alignment = 1
 
-[node name="Upgrade0" parent="Upgrades" instance=ExtResource("1_lonf7")]
+[node name="Upgrade0" parent="Upgrades" unique_id=1935310437 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = -136.0
 offset_top = 88.0
 offset_right = 164.0
 offset_bottom = 488.0
 
-[node name="Upgrade1" parent="Upgrades" instance=ExtResource("1_lonf7")]
+[node name="Upgrade1" parent="Upgrades" unique_id=2131857531 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = 216.0
 offset_top = 88.0
 offset_right = 516.0
 offset_bottom = 488.0
 
-[node name="Upgrade2" parent="Upgrades" instance=ExtResource("1_lonf7")]
+[node name="Upgrade2" parent="Upgrades" unique_id=150779249 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = -136.0
 offset_top = 520.0
 offset_right = 164.0
 offset_bottom = 920.0
 
-[node name="Upgrade3" parent="Upgrades" instance=ExtResource("1_lonf7")]
+[node name="Upgrade3" parent="Upgrades" unique_id=702662386 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = 216.0
 offset_top = 520.0
 offset_right = 516.0
 offset_bottom = 920.0
 
-[node name="Items" type="Label" parent="."]
+[node name="Items" type="Label" parent="." unique_id=82770692]
 layout_mode = 0
 offset_left = 1008.0
 offset_top = 64.0
@@ -92,19 +96,21 @@ theme_override_font_sizes/font_size = 60
 text = "ITEMS"
 horizontal_alignment = 1
 
-[node name="Item0" parent="Items" instance=ExtResource("1_lonf7")]
+[node name="Item0" parent="Items" unique_id=1179683377 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = 48.0
 offset_top = 88.0
 offset_right = 348.0
 offset_bottom = 488.0
 
-[node name="Item1" parent="Items" instance=ExtResource("1_lonf7")]
+[node name="Item1" parent="Items" unique_id=2146130543 instance=ExtResource("1_lonf7")]
+layout_mode = 0
 offset_left = 48.0
 offset_top = 520.0
 offset_right = 348.0
 offset_bottom = 920.0
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=420238958]
 layout_mode = 0
 offset_left = 1544.0
 offset_top = 24.0
@@ -114,7 +120,7 @@ theme_override_font_sizes/font_size = 60
 text = "My Credits"
 horizontal_alignment = 1
 
-[node name="Credits" type="Label" parent="."]
+[node name="Credits" type="Label" parent="." unique_id=1336959687]
 layout_mode = 0
 offset_left = 1624.0
 offset_top = 112.0
@@ -124,7 +130,7 @@ theme_override_font_sizes/font_size = 60
 text = "$1000"
 horizontal_alignment = 1
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="." unique_id=1539853687]
 layout_mode = 0
 offset_left = 1408.0
 offset_top = 968.0
