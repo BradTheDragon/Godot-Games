@@ -16,7 +16,7 @@
 [node name="StarContainer" type="Node2D" parent="." unique_id=1006821964]
 
 [node name="PlayerShip" parent="." unique_id=232457695 instance=ExtResource("2_358im")]
-position = Vector2(-37, -28)
+position = Vector2(-400, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1533825095]
 zoom = Vector2(3, 3)
@@ -56,3 +56,22 @@ z_index = 2
 visible = false
 
 [node name="MenuScreen" parent="CanvasLayer" unique_id=1657870188 instance=ExtResource("8_w742y")]
+
+[node name="SectorLabel" type="Label" parent="CanvasLayer" unique_id=200926234]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8051481, 0, 0.23011208, 1)
+theme_override_font_sizes/font_size = 200
+text = "SECTOR 1"
+horizontal_alignment = 1
+vertical_alignment = 1

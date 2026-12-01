@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdmq3tflqr2rb"]
 
-[node name="Hud" type="Control"]
+[node name="Hud" type="Control" unique_id=2095441173]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -9,28 +9,28 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1640927906]
 layout_mode = 1
 offset_right = 590.0
 offset_bottom = 69.0
 theme_override_constants/separation = 49
 
-[node name="Credits" type="Label" parent="HBoxContainer"]
+[node name="Credits" type="Label" parent="HBoxContainer" unique_id=707219216]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "$: 80"
 
-[node name="Fuel" type="Label" parent="HBoxContainer"]
+[node name="Fuel" type="Label" parent="HBoxContainer" unique_id=1480247502]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Fuel: 5"
 
-[node name="Cargo" type="Label" parent="HBoxContainer"]
+[node name="Cargo" type="Label" parent="HBoxContainer" unique_id=1902175011]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Cargo: 20"
 
-[node name="Mortgage" type="Label" parent="."]
+[node name="Mortgage" type="Label" parent="." unique_id=390372072]
 custom_minimum_size = Vector2(500, 50)
 layout_mode = 1
 anchors_preset = 1
@@ -43,7 +43,7 @@ theme_override_font_sizes/font_size = 50
 text = "Mortgage: 700"
 vertical_alignment = 2
 
-[node name="MoveTimerLabel" type="Label" parent="."]
+[node name="MoveTimerLabel" type="Label" parent="." unique_id=735648047]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -59,8 +59,8 @@ theme_override_font_sizes/font_size = 36
 text = "Next move: 10s (or -1 Fuel)"
 horizontal_alignment = 1
 
-[node name="FinishSectorButton" type="Button" parent="."]
-layout_mode = 2
+[node name="FinishSectorButton" type="Button" parent="." unique_id=1933885330]
+layout_mode = 0
 offset_left = 1701.0
 offset_top = 999.0
 offset_right = 1876.0
@@ -68,8 +68,8 @@ offset_bottom = 1059.0
 theme_override_font_sizes/font_size = 24
 text = "Finish Sector"
 
-[node name="OpenItemPanelButton" type="Button" parent="."]
-layout_mode = 2
+[node name="OpenItemPanelButton" type="Button" parent="." unique_id=909424216]
+layout_mode = 0
 offset_left = 40.0
 offset_top = 1000.0
 offset_right = 215.0

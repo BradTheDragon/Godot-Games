@@ -60,6 +60,7 @@ var move_timer: Timer
 @onready var menu_screen = $/root/GalaxyMap/CanvasLayer/MenuScreen
 @onready var start_game_button: Button = $/root/GalaxyMap/CanvasLayer/MenuScreen/VBoxContainer/MarginContainer/VBoxContainer/StartGameButton
 @onready var quit_game_button: Button = $/root/GalaxyMap/CanvasLayer/MenuScreen/VBoxContainer/MarginContainer/VBoxContainer/QuitGameButton
+@onready var sector_label: Label = $/root/GalaxyMap/CanvasLayer/SectorLabel
 
 #########MAIN FUNCTIONS#########
 func start_game():
@@ -77,7 +78,7 @@ func start_game():
 	sector = 0
 	sector_mortgages = [0, 700, 1200, 1700, 2200]
 	current_mortgage = 0
-	credits = 350
+	credits = 10000
 	cargo = 0
 	play_state = PlayState.DOCKED
 	upgrades = []
@@ -88,10 +89,7 @@ func start_game():
 		"usable": true,
 		"unique": false
 	}]
-	
 	menu_screen.visible = false
-	hud_ui.visible = true
-	idle_ui_container.visible = true
 	start_sector()
 
 func quit_game():
@@ -131,14 +129,19 @@ func start_sector():
 	mortgage_label.text = "Mortgage: " + str(current_mortgage)
 	SECTOR_GENERATOR.GenerateSector()
 	var star1 = star_container.get_children()[0]
-	SHIP.position = Vector2(star1.position.x - 20, star1.position.y)
+	SHIP.position = Vector2(-400, 0)
 	SHIP.rotation = 0
-	current_star = star1
 	stars = star_container.get_children()
 	for star in stars:
 		star.star_pressed.connect(star_pressed)
 		star.init_market(50, 0.90, 0, 0.50, 2 + stats["market_volatility"], 20 + stats["market_min"], 100 + stats["market_max"], 3)
-	arrived_at_star(star1)
+	sector_label.text = "SECTOR " + str(sector)
+	await fade_ui(sector_label, 4, 1)
+	SHIP.start_movement(star1.position, star1)
+	await get_tree().create_timer(0.5).timeout
+	fade_ui(hud_ui, 1.5, 1)
+	await fade_ui(sector_label, 2, 0)
+	sector_label.visible = false
 
 func star_pressed(star):
 	if play_state != PlayState.DECIDING:
@@ -166,6 +169,7 @@ func arrived_at_star(star):
 	play_state = PlayState.DOCKED
 	_stop_move_timer()
 	_set_idle_ui_visibility(false)
+	hud_ui.visible = false
 	advance_market_tick()
 	market_screen.open(star)
 	_update_finish_sector_button()
@@ -174,7 +178,9 @@ func arrived_at_star(star):
 func _on_left_market():
 	play_state = PlayState.DECIDING
 	open_item_panel_button.disabled = false
+	idle_ui_container.visible = true
 	_set_idle_ui_visibility(true)
+	hud_ui.visible = true
 	_update_finish_sector_button()
 	_start_move_timer()
 
@@ -225,7 +231,6 @@ func start_new_sector():
 	stars = []
 	await get_tree().process_frame
 	shop_ui.visible = false
-	hud_ui.visible = true
 	play_state = PlayState.DOCKED
 	start_sector()
 
@@ -312,6 +317,14 @@ func use_item(item):
 	call(item["name"].replace(" ", "_"))
 	items.erase(item)
 	item_panel.open_panel()
+
+func fade_ui(element, time, target_alpha):
+	if element.visible == false:
+		element.modulate.a = 0
+		element.visible = true
+	var tween = create_tween()
+	tween.tween_property(element, "modulate:a", target_alpha, time)
+	return tween.finished
 
 #########GAME LOOP########
 func _ready() -> void:
