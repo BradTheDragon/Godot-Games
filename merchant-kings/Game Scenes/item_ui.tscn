@@ -1,17 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://dit3xufnw7r36"]
+[gd_scene format=3 uid="uid://dit3xufnw7r36"]
 
-[ext_resource type="Script" path="res://Scripts/item_ui.gd" id="1_626ce"]
+[ext_resource type="Script" uid="uid://csg8hemkfpnll" path="res://Scripts/item_ui.gd" id="1_626ce"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0baxc"]
 
-[node name="ItemUI" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72c8i"]
+bg_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+
+[node name="ItemUI" type="Control" unique_id=1693782550]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 300.0
 offset_bottom = 400.0
 script = ExtResource("1_626ce")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=593728406]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,12 +23,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0baxc")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1333397108]
 layout_mode = 1
 offset_right = 300.0
 offset_bottom = 259.0
 
-[node name="Name" type="Label" parent="VBoxContainer"]
+[node name="Name" type="Label" parent="VBoxContainer" unique_id=674896353]
 z_index = 2
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
@@ -33,7 +36,7 @@ theme_override_font_sizes/font_size = 30
 text = "Name"
 horizontal_alignment = 1
 
-[node name="Panel" type="Panel" parent="VBoxContainer/Name"]
+[node name="Panel" type="Panel" parent="VBoxContainer/Name" unique_id=1810290353]
 z_index = 1
 z_as_relative = false
 layout_mode = 1
@@ -42,12 +45,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_72c8i")
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1702511783]
 custom_minimum_size = Vector2(0, 175)
 layout_mode = 2
 
-[node name="Description" type="Label" parent="VBoxContainer"]
+[node name="Description" type="Label" parent="VBoxContainer" unique_id=2125206109]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
@@ -55,7 +59,7 @@ text = "Description"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1570753744]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -71,7 +75,7 @@ theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 8
 
-[node name="Button" type="Button" parent="MarginContainer"]
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1919205072]
 layout_mode = 2
 theme_override_font_sizes/font_size = 27
 text = "Use"
