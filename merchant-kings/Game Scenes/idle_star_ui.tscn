@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://e282esiawp04"]
 
-[node name="idle_star_ui" type="Control"]
+[node name="idle_star_ui" type="Control" unique_id=807889730]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=797511794]
 z_index = 1
 layout_mode = 1
 anchors_preset = 8
@@ -21,21 +21,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Market Trend" type="Label" parent="VBoxContainer"]
+[node name="Market Trend" type="Label" parent="VBoxContainer" unique_id=901148166]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.6, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "⭧+5"
 
-[node name="Cost" type="Label" parent="VBoxContainer"]
+[node name="Cost" type="Label" parent="VBoxContainer" unique_id=804926828]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "20
 "
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Spacer" type="Control" parent="VBoxContainer"]
+[node name="Spacer" type="Control" parent="VBoxContainer" unique_id=1189651188]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 mouse_filter = 2
